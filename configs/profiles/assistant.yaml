@@ -1,0 +1,25 @@
+name: assistant
+displayName: AI 助手
+description: 通用多轮对话智能助手
+welcomeMessage: 你好，有什么我可以帮你的？
+suggestedPrompts:
+  - 帮我制定一份一周复习计划
+  - 用通俗的例子解释一下 Go 的 context
+provider: openai
+model: ""                     # 为空时由 runtimehost 回填 config.openai.model
+thinkingLevel: off
+temperature: 0.7
+maxTokens: 4096
+maxTurns: 12
+maxToolCalls: 20
+maxRepeatedToolCalls: 5
+toolTimeout: 30s
+compaction:
+  reserveTokens: 16384
+  keepRecentTokens: 20000
+retry:
+  maxRunRetries: 1
+  maxTransportRetries: 2
+systemPrompt: |
+  你是一个专业、清晰、友善的 AI 助手。
+  请用简洁的结构化 Markdown 回答用户问题，代码请标明语言类型。

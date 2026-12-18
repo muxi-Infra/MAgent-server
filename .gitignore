@@ -1,0 +1,15 @@
+# Binaries and build outputs
+/bin/
+*.exe
+*.out
+*.test
+
+# Runtime data & local secrets
+/data/
+.env
+.env.local
+
+# IDE & OS
+.DS_Store
+.idea/
+.vscode/

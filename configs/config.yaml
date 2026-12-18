@@ -1,0 +1,34 @@
+server:
+  addr: ":8080"
+  read_header_timeout: 10s
+  shutdown_timeout: 15s
+  cors_allow_origins:
+    - "http://localhost:3000"
+    - "http://127.0.0.1:3000"
+
+auth:
+  mode: "dev_header"          # M1: dev_header (X-User-ID); future: jwt / multi_channel
+  default_dev_user: "dev-user"
+  isolate_channels: false     # true to scope owner key as "<channel>:<user_id>"
+
+openai:
+  api_key_env: "OPENAI_API_KEY"
+  base_url_env: "OPENAI_BASE_URL"
+  model_env: "OPENAI_MODEL"
+  default_model: "gpt-4o-mini"
+  api: "openai-completions"   # openai-completions | openai-responses
+  max_tokens: 4096
+
+session:
+  data_dir: "./data"          # stores sessions/<ownerHash>/<convID>.jsonl and meta.json
+  idle_ttl: 15m               # idle session memory eviction threshold
+  reap_interval: 1m           # background reaper scan interval
+  max_active: 500             # max active sessions held in memory
+  max_concurrent_runs: 2      # max concurrent streaming runs per user
+  max_input_chars: 32000      # max characters per user message
+  abort_on_disconnect: true   # automatically abort active run when SSE client disconnects
+  heartbeat_interval: 15s     # SSE idle heartbeat interval
+
+profiles:
+  dir: "./configs/profiles"
+  default: "assistant"
